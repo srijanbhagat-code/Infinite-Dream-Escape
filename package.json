@@ -1,0 +1,21 @@
+{
+  "name": "infinite-dreamscape",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Infinite Dreamscape — An interactive 3D fantasy universe with four continuously connected recursive worlds.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

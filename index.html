@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Infinite Dreamscape — An interactive 3D fantasy universe spanning four continuously connected worlds."
+    />
+    <title>Infinite Dreamscape — Interactive 3D Universe</title>
+  </head>
+  <body>
+    <div id="dreamscape-root" class="dreamscape-root">
+      <canvas id="dreamscape-canvas" aria-label="Infinite Dreamscape 3D Experience"></canvas>
+
+      <!-- Subtle custom pointer aura (desktop pointer devices) -->
+      <div id="dream-cursor" class="dream-cursor" aria-hidden="true">
+        <span class="dream-cursor__ring"></span>
+        <span class="dream-cursor__core"></span>
+      </div>
+
+      <!-- Minimalist Museum-Installation HUD -->
+      <header class="hud-top">
+        <div class="realm-header" id="realm-header">
+          <div class="realm-header__eyebrow">
+            <span class="realm-header__index" id="realm-index">I / IV</span>
+            <span class="realm-header__divider" aria-hidden="true"></span>
+            <span class="realm-header__tag" id="realm-tag">AERIAL SANCTUARY</span>
+          </div>
+          <h1 class="realm-header__title" id="realm-title">The Floating Kingdom</h1>
+          <p class="realm-header__subtitle" id="realm-subtitle">
+            Emerald highlands suspended above endless cloud valleys
+          </p>
+        </div>
+
+        <div class="hud-actions" role="toolbar" aria-label="Experience controls">
+          <button
+            id="btn-reset"
+            class="hud-btn"
+            type="button"
+            title="Return to starting vantage (R)"
+            aria-label="Reset view to starting scene"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="hud-btn__label">Reset</span>
+          </button>
+
+          <button
+            id="btn-motion"
+            class="hud-btn"
+            type="button"
+            title="Toggle calm / reduced motion"
+            aria-label="Toggle reduced motion"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3" stroke-linecap="round" />
+            </svg>
+            <span class="hud-btn__label" id="btn-motion-label">Motion</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Contextual portal hover / zoom callout -->
+      <div id="portal-callout" class="portal-callout" aria-live="polite">
+        <span class="portal-callout__pulse" aria-hidden="true"></span>
+        <span id="portal-callout-text">Approach portal to enter next realm</span>
+      </div>
+
+      <!-- Subtle auto-fading exploration prompt -->
+      <div id="gesture-hint" class="gesture-hint" aria-live="polite">
+        <span>Move cursor to gaze</span>
+        <span class="gesture-hint__dot" aria-hidden="true"></span>
+        <span>Scroll or click portal to journey inward</span>
+      </div>
+
+      <!-- Bottom loop navigator -->
+      <nav class="hud-bottom" aria-label="Universe navigation">
+        <div class="zoom-track" aria-hidden="true">
+          <div class="zoom-track__fill" id="zoom-track-fill"></div>
+        </div>
+
+        <div class="realm-nav">
+          <button
+            id="btn-prev-world"
+            class="nav-arrow"
+            type="button"
+            title="Return to previous world (ArrowLeft)"
+            aria-label="Previous world"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <ol class="realm-dots" id="realm-dots" role="tablist" aria-label="Worlds">
+            <li>
+              <button class="realm-dot is-active" data-world="0" type="button" role="tab" aria-selected="true">
+                <span class="realm-dot__gem"></span>
+                <span class="realm-dot__name">Floating Kingdom</span>
+              </button>
+            </li>
+            <li class="realm-connector" aria-hidden="true"></li>
+            <li>
+              <button class="realm-dot" data-world="1" type="button" role="tab" aria-selected="false">
+                <span class="realm-dot__gem"></span>
+                <span class="realm-dot__name">Crystal Valley</span>
+              </button>
+            </li>
+            <li class="realm-connector" aria-hidden="true"></li>
+            <li>
+              <button class="realm-dot" data-world="2" type="button" role="tab" aria-selected="false">
+                <span class="realm-dot__gem"></span>
+                <span class="realm-dot__name">Ethereal Ocean</span>
+              </button>
+            </li>
+            <li class="realm-connector" aria-hidden="true"></li>
+            <li>
+              <button class="realm-dot" data-world="3" type="button" role="tab" aria-selected="false">
+                <span class="realm-dot__gem"></span>
+                <span class="realm-dot__name">Golden Sky Realm</span>
+              </button>
+            </li>
+          </ol>
+
+          <button
+            id="btn-next-world"
+            class="nav-arrow"
+            type="button"
+            title="Enter next world portal (ArrowRight)"
+            aria-label="Next world"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Graceful fallback if WebGL is unavailable -->
+    <section id="webgl-fallback" class="webgl-fallback" hidden>
+      <div class="webgl-fallback__card">
+        <p class="webgl-fallback__eyebrow">INFINITE DREAMSCAPE</p>
+        <h2>3D Hardware Acceleration Required</h2>
+        <p>
+          This interactive 3D fantasy experience relies on WebGL to render real-time atmospheric worlds,
+          volumetric clouds, and animated waterfalls. Please enable hardware acceleration or open in a
+          WebGL-capable modern browser.
+        </p>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
